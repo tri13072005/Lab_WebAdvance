@@ -8,6 +8,7 @@ Lịch sử Git này được tách theo chức năng từ bản bài lab Coffee
 | Section2 | REST CRUD danh mục/sản phẩm; validation, tìm kiếm, phân trang, sắp xếp giá, OpenAPI | `routes/sections/api.php`, `app/Http/Controllers/Api/`, `app/Http/Requests/Api/`, `app/Http/Resources/`, `config/scramble.php` |
 | Section3 | Xử lý exception, request ID, logging có che thông tin nhạy cảm, Telescope local | `app/Exceptions/`, `app/Logging/`, `app/Http/Middleware/AssignRequestId.php`, `config/logging.php`, `config/telescope.php` |
 | Section4 | Giao diện Blade/Livewire/Tailwind; giỏ hàng, checkout, email xác nhận, theme và Anh/Việt/Nhật | `resources/`, `lang/`, `app/Livewire/Checkout/`, `app/Services/`, `app/Http/Controllers/CheckoutController.php` |
+| Section5 | Unit/feature tests cho model, service, API, checkout, notification và logging; SQLite trong bộ nhớ | `tests/`, `phpunit.xml` |
 
 ## File dùng chung và phụ thuộc
 

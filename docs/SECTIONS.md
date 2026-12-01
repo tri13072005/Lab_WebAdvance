@@ -6,6 +6,7 @@ Lịch sử Git này được tách theo chức năng từ bản bài lab Coffee
 | --- | --- | --- |
 | Section1 | Nền Laravel/Docker; schema, model, quan hệ, factory, seeder 1.000 danh mục/12 món; Query Builder | `compose.yaml`, `app/Models/`, `database/`, `app/Console/Commands/QueryBuilderPlayground.php` |
 | Section2 | REST CRUD danh mục/sản phẩm; validation, tìm kiếm, phân trang, sắp xếp giá, OpenAPI | `routes/sections/api.php`, `app/Http/Controllers/Api/`, `app/Http/Requests/Api/`, `app/Http/Resources/`, `config/scramble.php` |
+| Section3 | Xử lý exception, request ID, logging có che thông tin nhạy cảm, Telescope local | `app/Exceptions/`, `app/Logging/`, `app/Http/Middleware/AssignRequestId.php`, `config/logging.php`, `config/telescope.php` |
 
 ## File dùng chung và phụ thuộc
 

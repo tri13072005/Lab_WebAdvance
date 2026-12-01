@@ -23,6 +23,27 @@
                     <a href="{{ url('/checkout') }}" class="relative grid h-10 w-10 place-items-center rounded-full text-surface-700 transition hover:bg-surface-100" aria-label="{{ __('Shopping cart') }}">
                         <x-icon icon="bag" class="h-5 w-5" />
                     </a>
+                    <div x-data="{ accountOpen: false }" class="relative">
+                        <button type="button" x-on:click="accountOpen = !accountOpen" x-on:click.outside="accountOpen = false" x-on:keydown.escape.window="accountOpen = false"
+                            class="grid h-10 w-10 place-items-center rounded-full text-surface-700 transition hover:bg-surface-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                            aria-label="{{ __('Profile') }}" aria-haspopup="menu" x-bind:aria-expanded="accountOpen">
+                            <x-icon icon="user" class="h-5 w-5" />
+                        </button>
+                        <div x-cloak x-show="accountOpen" x-transition class="absolute right-0 top-full z-40 mt-2 min-w-48 overflow-hidden rounded-xl border border-outline bg-surface py-1 shadow-xl"
+                            role="menu" aria-label="{{ __('Profile') }}">
+                            @auth
+                                <a href="{{ route('profile.edit') }}" role="menuitem" class="block px-4 py-2.5 text-sm text-on-background transition hover:bg-surface-100">{{ __('Profile') }}</a>
+                                <a href="{{ route('apiTokens.index') }}" role="menuitem" class="block px-4 py-2.5 text-sm text-on-background transition hover:bg-surface-100">{{ __('API tokens') }}</a>
+                                <form method="POST" action="{{ \Illuminate\Support\Facades\Route::has('logout') ? route('logout') : url('/logout') }}">
+                                    @csrf
+                                    <button type="submit" class="block w-full px-4 py-2.5 text-left text-sm text-on-background transition hover:bg-surface-100">{{ __('Log out') }}</button>
+                                </form>
+                            @else
+                                <a href="{{ \Illuminate\Support\Facades\Route::has('login') ? route('login') : url('/login') }}" role="menuitem" class="block px-4 py-2.5 text-sm text-on-background transition hover:bg-surface-100">{{ __('Log in') }}</a>
+                                <a href="{{ \Illuminate\Support\Facades\Route::has('register') ? route('register') : url('/register') }}" role="menuitem" class="block px-4 py-2.5 text-sm text-on-background transition hover:bg-surface-100">{{ __('Create an account') }}</a>
+                            @endauth
+                        </div>
+                    </div>
                     <livewire:setting-dropdown />
                 </div>
             </div>

@@ -1,11 +1,137 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+@import 'flag-icons/css/flag-icons.min.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  --color-primary-50: var(--coffee-primary-50);
+  --color-primary-100: var(--coffee-primary-100);
+  --color-primary-200: var(--coffee-primary-200);
+  --color-primary-300: var(--coffee-primary-300);
+  --color-primary-400: var(--coffee-primary-400);
+  --color-primary-500: var(--coffee-primary-500);
+  --color-primary-600: var(--coffee-primary-600);
+  --color-primary-700: var(--coffee-primary-700);
+  --color-primary-800: var(--coffee-primary-800);
+  --color-primary-900: var(--coffee-primary-900);
+  --color-primary-950: var(--coffee-primary-950);
+  --color-surface: var(--coffee-surface);
+  --color-surface-50: var(--coffee-surface-50);
+  --color-surface-100: var(--coffee-surface-100);
+  --color-surface-200: var(--coffee-surface-200);
+  --color-surface-300: var(--coffee-surface-300);
+  --color-surface-400: var(--coffee-surface-400);
+  --color-surface-500: var(--coffee-surface-500);
+  --color-surface-600: var(--coffee-surface-600);
+  --color-surface-700: var(--coffee-surface-700);
+  --color-surface-800: var(--coffee-surface-800);
+  --color-surface-900: var(--coffee-surface-900);
+  --color-surface-950: var(--coffee-surface-950);
+  --color-background: var(--coffee-background);
+  --color-on-background: var(--coffee-on-background);
+  --color-outline: var(--coffee-outline);
+  --color-accent: var(--coffee-accent);
+  --color-on-primary: var(--coffee-on-primary);
+  --color-on-primary-50: var(--coffee-on-primary);
+  --color-on-primary-100: var(--coffee-on-primary);
+  --color-on-primary-200: var(--coffee-on-primary);
+  --color-on-primary-300: var(--coffee-on-primary);
+  --color-on-primary-400: var(--coffee-on-primary);
+  --color-on-primary-500: var(--coffee-on-primary);
+  --color-on-primary-600: var(--coffee-on-primary);
+  --color-on-primary-700: var(--coffee-on-primary);
+  --color-on-primary-800: var(--coffee-on-primary);
+  --color-on-primary-900: var(--coffee-on-primary);
+  --color-on-primary-950: var(--coffee-on-primary);
+  --color-on-surface: var(--coffee-on-surface);
+  --color-on-surface-50: var(--coffee-on-surface-50);
+  --color-on-surface-100: var(--coffee-on-surface-100);
+  --color-on-surface-200: var(--coffee-on-surface-200);
+  --color-on-surface-300: var(--coffee-on-surface-300);
+  --color-on-surface-400: var(--coffee-on-surface-400);
+  --color-on-surface-500: var(--coffee-on-surface-500);
+  --color-on-surface-600: var(--coffee-on-surface-600);
+  --color-on-surface-700: var(--coffee-on-surface-700);
+  --color-on-surface-800: var(--coffee-on-surface-800);
+  --color-on-surface-900: var(--coffee-on-surface-900);
+  --color-on-surface-950: var(--coffee-on-surface-950);
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  transition: background-color .25s ease, color .25s ease;
+}
+[x-cloak] { display: none !important; }
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: var(--color-on-background);
+}
+
+.coffee-shell { width: min(100% - 2.5rem, 1240px); margin-inline: auto; }
+.coffee-display { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -.035em; }
+.theme-dark .coffee-logo-title-default { color: var(--color-primary-100); }
+.theme-dark .coffee-logo-tagline-default { color: var(--color-on-surface-500); }
+.coffee-header {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-outline) 78%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(18px);
+}
+.coffee-hero { overflow: hidden; position: relative; isolation: isolate; background: #193a2e; color: #fffaf0; }
+.coffee-hero::before {
+  content: ''; position: absolute; inset: 0 0 0 37%; z-index: -1;
+  background: linear-gradient(90deg, #193a2e 0%, rgb(25 58 46 / 58%) 38%, rgb(25 58 46 / 4%) 100%),
+    url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85') center 48% / cover;
+  opacity: .91;
+}
+.coffee-hero::after {
+  content: ''; position: absolute; right: -9rem; top: -13rem; width: 34rem; height: 34rem;
+  border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%;
+  box-shadow: 0 0 0 44px rgb(255 255 255 / 4%), 0 0 0 95px rgb(255 255 255 / 3%); z-index: -1;
+}
+.coffee-kicker { letter-spacing: .22em; text-transform: uppercase; }
+.coffee-menu-card {
+  border: 1px solid color-mix(in srgb, var(--color-outline) 76%, transparent);
+  background: var(--color-surface);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.coffee-menu-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-primary-500) 38%, var(--color-outline));
+  box-shadow: 0 20px 48px rgb(37 35 28 / 9%);
+}
+.coffee-story-panel { background: #e7ddcb; }
+.theme-dark .coffee-story-panel { background: #282a24; }
+.coffee-photo { background: linear-gradient(135deg, #eee5d5, #d9c7ab); }
+.coffee-nav-link[aria-current='true'] { color: var(--color-primary-600); border-color: var(--color-primary-500); }
+.theme-dark .coffee-nav-link:hover { color: var(--color-primary-200); }
+.theme-dark .coffee-nav-link[aria-current='true'] { color: var(--color-primary-200); border-color: var(--color-primary-300); }
+.coffee-scrollbar { scrollbar-width: none; }
+.coffee-scrollbar::-webkit-scrollbar { display: none; }
+.coffee-soft-shadow { box-shadow: 0 14px 36px rgb(37 35 28 / 7%); }
+.coffee-input {
+  width: 100%; border: 1px solid var(--color-outline); border-radius: .75rem;
+  background: var(--color-surface); color: var(--color-on-background); padding: .75rem 1rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.coffee-input:focus { outline: none; border-color: var(--color-primary-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-500) 16%, transparent); }
+.coffee-input.is-invalid { border-color: #cc5b4b; }
+.coffee-modal-backdrop { background: rgb(16 19 15 / 58%); backdrop-filter: blur(3px); }
+.coffee-divider { border-color: var(--color-outline); }
+
+@media (max-width: 640px) {
+  .coffee-shell { width: min(100% - 1.5rem, 1240px); }
+  .coffee-hero::before { inset: 0; background: linear-gradient(90deg, rgb(25 58 46 / 93%) 0%, rgb(25 58 46 / 73%) 66%, rgb(25 58 46 / 42%) 100%), url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80') center / cover; }
 }

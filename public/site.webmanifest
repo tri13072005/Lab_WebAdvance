@@ -1,0 +1,10 @@
+{
+  "name": "Coffee & Co.",
+  "short_name": "Coffee & Co.",
+  "description": "Thoughtful coffee, made for the everyday.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f0e7",
+  "theme_color": "#205f40",
+  "icons": []
+}
